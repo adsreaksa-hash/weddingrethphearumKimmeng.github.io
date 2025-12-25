@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ - តាក់ ភារ៉ុម 💖 មុំ គឹមយ៉ែន</title>
+
+  <!-- Open Graph Preview (for Messenger / Facebook) -->
+  <meta property="og:title" content="សិរីមង្គលអាពាហ៍ពិពាហ៍ - តាក់ ភារ៉ុម 💖 មុំ គឹមយ៉ែន" />
+  <meta property="og:description" content="សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស ចូលរួមពិធីអាពាហ៍ពិពាហ៍ (១៧ មករា ២០២៦)" />
+  <meta property="og:image" content="https://i.postimg.cc/yYh9Qd89/IMG_4311.jpg" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --gold:#f5d78e;
+      --gold2:#caa14a;
+      --card: rgba(0,0,0,.55);
+      --border: rgba(245,215,142,.25);
+      --text:#f8fafc;
+      --muted: rgba(248,250,252,.78);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Kantumruy Pro', sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      overflow:hidden;
+      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #eaf2ff 35%, #dbeafe 70%, #ffffff 100%);
+    }
+    .wrap{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      min-height:100vh;
+    }
+    /* LEFT */
+    .left{
+      position:relative;
+      overflow:hidden;
+      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #eaf2ff 35%, #dbeafe 70%, #ffffff 100%);
+    }
+    .slideshow{
+      position:absolute; inset:0;
+    }
+    .slide{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      transition:opacity 1.2s ease;
+      transform:scale(1.02);
+      will-change:opacity, transform;
+      animation:kenburn 14s ease-in-out infinite;
+    }
+    .slide.show{opacity:1;}
+    @keyframes kenburn{
+      0%{transform:scale(1.02) translateX(0)}
+      50%{transform:scale(1.08) translateX(-1.5%)}
+      100%{transform:scale(1.02) translateX(0)}
+    }
+
+    /* RIGHT */
+    .right{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      background:linear-gradient(90deg, rgba(0,0,0,.25), rgba(0,0,0,.55));
+    }
+    .glass{
+      width:min(520px, 94vw);
+      background:rgba(0,0,0,.55);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:26px 22px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow:0 30px 70px rgba(0,0,0,.5);
+      position:relative;
+      overflow:hidden;
+    }
+    .title{
+      text-align:center;
+      font-size:34px;
+      font-weight:900;
+      color:var(--gold);
+      text-shadow:0 0 18px rgba(245,215,142,.38), 0 2px 0 rgba(0,0,0,.55);
+      letter-spacing:.3px;
+      position:relative;
+      padding-bottom:10px;
+      font-family:'Noto Serif Khmer', serif;
+}
+    /* sparkle */
+    .spark{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    .spark i{
+      position:absolute;
+      width:6px;height:6px;border-radius:50%;
+      background:rgba(245,215,142,.95);
+      box-shadow:0 0 12px rgba(245,215,142,.95);
+      opacity:.0;
+      animation:twinkle 3.6s linear infinite;
+    }
+    @keyframes twinkle{
+      0%{transform:scale(.4); opacity:0}
+      10%{opacity:1}
+      30%{opacity:.2}
+      50%{transform:scale(1.2); opacity:1}
+      70%{opacity:.2}
+      100%{transform:scale(.4); opacity:0}
+    }
+    .names{
+      text-align:center;
+      font-weight:900;
+      color:var(--gold);
+      font-size:22px;
+      margin-top:6px;
+    }
+    .date{
+      text-align:center;
+      margin-top:6px;
+      font-weight:900;
+      font-size:18px;
+      color:#fff;
+    }
+    .box{
+      margin-top:16px;
+      border:1px solid rgba(245,215,142,.2);
+      border-radius:16px;
+      padding:14px 14px;
+      background:rgba(0,0,0,.35);
+    }
+    .guest-label{
+      color:var(--gold);
+      font-weight:900;
+      margin-bottom:8px;
+      font-size:18px;
+    }
+    .guest-name{
+      font-size:22px;
+      font-weight:900;
+      color:#fff;
+      letter-spacing:.2px;
+    }
+    .big{
+      margin-top:14px;
+      background:rgba(245,215,142,.95);
+      color:#3a2a08;
+      text-align:center;
+      border-radius:999px;
+      padding:14px 16px;
+      font-weight:900;
+      font-size:18px;
+    }
+    .info{
+      margin-top:14px;
+      border-radius:16px;
+      border:1px solid rgba(245,215,142,.18);
+      background:rgba(0,0,0,.35);
+      padding:14px 14px;
+    }
+    .info div{display:flex; gap:10px; margin:8px 0; align-items:flex-start}
+    .info b{min-width:22px; text-align:center}
+    .desc{
+      margin-top:14px;
+      border-radius:16px;
+      border:1px solid rgba(245,215,142,.18);
+      background:rgba(0,0,0,.25);
+      padding:14px 14px;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:14px;
+    }
+    .contact{
+      margin-top:14px;
+      border-radius:16px;
+      border:1px solid rgba(245,215,142,.18);
+      background:rgba(0,0,0,.25);
+      padding:12px 14px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      align-items:center;
+      font-weight:900;
+    }
+    .contact span{color:var(--gold)}
+    .btns{
+      margin-top:14px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      border:1px solid rgba(245,215,142,.25);
+      background:rgba(0,0,0,.35);
+      color:#fff;
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:900;
+      cursor:pointer;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:.12s;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(0,0,0,.45)}
+    @media (max-width: 960px){
+      body{overflow:auto}
+      .wrap{grid-template-columns:1fr}
+      .left{min-height:52vh}
+      .right{background:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.65))}
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrap">
+    <section class="left">
+      <div class="slideshow" id="slideshow">
+        <div class="slide show" style="background-image:url('https://lh3.googleusercontent.com/d/1Lpi-tYGWk6hDbUNP3aMj1glzxfXoephU');"></div>
+        <div class="slide" style="background-image:url('https://lh3.googleusercontent.com/d/1ERIlp0vAXIRnovSqZpn3EuLVxeMHZi28');"></div>
+        <div class="slide" style="background-image:url('https://lh3.googleusercontent.com/d/1QviHOrtpGkqMo0kT_lkOjl_wzl7pVphA');"></div>
+        <div class="slide" style="background-image:url('https://lh3.googleusercontent.com/d/1sU696GN2etoBaHsJXBuGBN1ry8L9VNyQ');"></div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="glass">
+        <div class="title">
+          សិរីមង្គលអាពាហ៍ពិពាហ៍
+          <div class="spark" id="spark"></div>
+        </div>
+        <div class="names">រ៉េត ភារម្យ 💞 អូន គីមម៉េង</div>
+        <div class="date">១៧ មករា ២០២៦</div>
+
+        <div class="box">
+          <div class="guest-label">សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស</div>
+          <div class="guest-name" id="guestName">......</div>
+        </div>
+
+        <div class="big">សូមអញ្ជើញចូលរួមពិធីអាពាហ៍ពិពាហ៍ នឹងជប់លៀងកិត្តិយស</div>
+
+        
+        <div class="info">
+          <div><b>📅</b><span>ថ្ងៃសៅរ៍ ទី១៧ ខែមករា ឆ្នាំ២០២៦</span></div>
+          <div><b>🕔</b><span>វេលាម៉ោង ៥៖០០ ល្ងាច</span></div>
+          <div><b>📍</b><span>ភូមិចន្លោង ឃុំដំរិល ស្រុកអូររាំងឪ ខេត្តត្បូងឃ្មុំ</span></div>
+                  </div>
+
+        <div class="desc">យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួម ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្តី ជ័យមង្គល ក្នុងពិធីអាពាហ៍ពិពាហ៍ របស់គូស្វាមីភរិយាថ្មី។</div>
+
+        <div class="contact">
+          <span>📞 ហៅឥឡូវ</span> +855 90 598 510
+        </div>
+
+        <div class="btns">
+          <a class="btn" href="https://goo.gl/maps/KcnLyL4jv2HMGDss9" target="_blank">📍 ទីតាំង (Map)</a>
+          <a class="btn" href="tel:+85590598510">📞 ហៅឥឡូវ</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Guest name from URL
+    (function(){
+      var params = new URLSearchParams(window.location.search);
+      var g = params.get("guest");
+      if(g){
+        try{ g = decodeURIComponent(g); }catch(e){}
+        document.getElementById("guestName").textContent = g;
+      }
+    })();
+
+    // Slideshow
+    (function(){
+      var slides = Array.from(document.querySelectorAll(".slide"));
+      var i = 0;
+      setInterval(function(){
+        slides[i].classList.remove("show");
+        i = (i + 1) % slides.length;
+        slides[i].classList.add("show");
+      }, 4500);
+    })();
+
+    // Sparkles
+    (function(){
+      var wrap = document.getElementById("spark");
+      for(let i=0;i<12;i++){
+        var s = document.createElement("i");
+        s.style.left = (5 + Math.random()*90) + "%";
+        s.style.top  = (10 + Math.random()*70) + "%";
+        s.style.animationDelay = (Math.random()*3) + "s";
+        s.style.animationDuration = (3 + Math.random()*2.5) + "s";
+        s.style.width = s.style.height = (4 + Math.random()*4) + "px";
+        wrap.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reaksa Ads - Admin Login</title>
+  <style>
+    :root{
+      --fb:#1877F2;
+      --fb2:#166FE5;
+      --bg1: radial-gradient(circle at 20% 10%, rgba(24,119,242,.18), transparent 40%),
+             radial-gradient(circle at 80% 0%, rgba(13,91,215,.15), transparent 45%),
+             linear-gradient(180deg,#f4f8ff 0%, #ffffff 60%, #f7fbff 100%);
+      --card:#fff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:rgba(15,23,42,.12);
+      --shadow: 0 18px 60px rgba(15,23,42,.18);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Kantumruy Pro', sans-serif;
+      background:var(--bg1);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      color:var(--text);
+    }
+    .card{
+      width:min(520px, 92vw);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px 26px 24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .brand{
+      display:flex; align-items:center; justify-content:center; gap:12px;
+      margin-bottom:10px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:linear-gradient(135deg,var(--fb), #0b5bd7);
+      display:grid;place-items:center;
+      box-shadow:0 10px 25px rgba(24,119,242,.35);
+    }
+    .logo:after{
+      content:"";
+      width:18px;height:18px;border-radius:7px;
+      background:#fff; opacity:.95;
+      display:block;
+    }
+    .brand b{
+      font-size:26px; letter-spacing:.3px;
+      color:var(--fb);
+      text-transform:lowercase;
+    }
+    h2{margin:8px 0 6px; text-align:center; font-size:22px}
+    p.sub{margin:0 0 18px; text-align:center; color:var(--muted); font-size:14px}
+    label{display:block; font-weight:700; margin:14px 0 8px}
+    .inp{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:15px;
+      outline:none;
+      transition:.18s;
+    }
+    .inp:focus{
+      border-color:rgba(24,119,242,.55);
+      box-shadow:0 0 0 4px rgba(24,119,242,.12);
+    }
+    .pw-wrap{position:relative}
+    .toggle{
+      position:absolute; right:10px; top:50%; transform:translateY(-50%);
+      width:40px;height:40px;border-radius:14px;
+      border:1px solid rgba(24,119,242,.25);
+      background:rgba(24,119,242,.08);
+      cursor:pointer;
+      display:grid;place-items:center;
+      transition:.15s;
+    }
+    .toggle:hover{background:rgba(24,119,242,.12)}
+    .toggle svg{width:20px;height:20px; fill:var(--fb)}
+    .row{
+      display:flex; align-items:center; justify-content:space-between;
+      margin-top:12px;
+      gap:12px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .remember{
+      display:flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .remember input{accent-color:var(--fb)}
+    a.link{color:var(--fb); text-decoration:none; font-weight:600}
+    a.link:hover{text-decoration:underline}
+    button.btn{
+      width:100%;
+      margin-top:14px;
+      border:none;
+      background:linear-gradient(180deg,var(--fb) 0%, var(--fb2) 100%);
+      color:#fff;
+      border-radius:999px;
+      padding:14px 18px;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 14px 30px rgba(24,119,242,.35);
+      transition:transform .12s, filter .12s;
+      position:relative;
+    }
+    button.btn:hover{transform:translateY(-1px); filter:saturate(1.05)}
+    button.btn:active{transform:translateY(0px) scale(.99)}
+    button.btn[disabled]{opacity:.75; cursor:not-allowed; filter:grayscale(.1)}
+    .spinner{
+      width:18px;height:18px;
+      border-radius:50%;
+      border:3px solid rgba(255,255,255,.35);
+      border-top-color:#fff;
+      display:inline-block;
+      vertical-align:middle;
+      margin-right:10px;
+      animation:spin .9s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .error{
+      margin-top:12px;
+      background:#ffe7ec;
+      border:1px solid #ffb7c6;
+      color:#c9002b;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:700;
+      text-align:center;
+      display:none;
+    }
+    .shake{
+      animation:shake .35s ease-in-out 0s 1;
+    }
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-6px)}
+      80%{transform:translateX(6px)}
+    }
+    .foot{
+      margin-top:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.92);
+      color:#fff;
+      padding:12px 14px;
+      border-radius:14px;
+      min-width:220px;
+      text-align:center;
+      opacity:0;
+      pointer-events:none;
+      transition:.25s;
+      box-shadow:0 10px 25px rgba(0,0,0,.28);
+      font-weight:700;
+      z-index:9999;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-4px)}
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <b>reaksa ads</b>
+    </div>
+
+    <h2>Login Account</h2>
+    <p class="sub">Login to generate guest invitation links.</p>
+
+    <form id="loginForm">
+      <label>Phone / Email</label>
+      <input id="user" class="inp" type="text" autocomplete="username" value="adsreaksa@gmail.com" required />
+
+      <label>Password</label>
+      <div class="pw-wrap">
+        <input id="pass" class="inp" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        <button type="button" class="toggle" id="togglePw" aria-label="Show/Hide password">
+          <svg viewBox="0 0 24 24"><path d="M12 5c5.5 0 9.7 4.2 10.8 6-.9 1.8-5.3 8-10.8 8S2.3 12.8 1.2 11C2.3 9.2 6.5 5 12 5Zm0 2C8 7 4.8 9.8 3.5 11 4.8 12.2 8 17 12 17s7.2-4.8 8.5-6C19.2 9.8 16 7 12 7Zm0 2.5A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5Zm0 2A1.5 1.5 0 1 0 13.5 13 1.5 1.5 0 0 0 12 11.5Z"/></svg>
+        </button>
+      </div>
+
+      <div class="row">
+        <label class="remember"><input id="remember" type="checkbox" /> Remember me</label>
+        <a class="link" href="#" id="forgot">Forgot your password?</a>
+      </div>
+
+      <button id="loginBtn" class="btn" type="submit">Login</button>
+
+      <div id="error" class="error">❌ Phone/Email ឬ Password មិនត្រឹមត្រូវ</div>
+      <div class="foot">Version 1.0.0 - production</div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast">✅ Login success</div>
+
+  <script>
+    (function(){
+      var ADMIN_USER = "adsreaksa@gmail.com";
+      var ADMIN_PASS = "adsreaksa050796";
+
+      var userEl = document.getElementById("user");
+      var passEl = document.getElementById("pass");
+      var form = document.getElementById("loginForm");
+      var btn = document.getElementById("loginBtn");
+      var card = document.getElementById("card");
+      var err = document.getElementById("error");
+      var toast = document.getElementById("toast");
+      var remember = document.getElementById("remember");
+
+      // load remembered
+      try{
+        var savedU = localStorage.getItem("ra_admin_user");
+        var savedP = localStorage.getItem("ra_admin_pass");
+        var savedR = localStorage.getItem("ra_admin_remember");
+        if(savedU){ userEl.value = savedU; }
+        if(savedP){ passEl.value = savedP; }
+        if(savedR === "1"){ remember.checked = true; }
+      }catch(e){}
+
+      // show/hide password
+      var toggle = document.getElementById("togglePw");
+      toggle.addEventListener("click", function(){
+        passEl.type = (passEl.type === "password") ? "text" : "password";
+      });
+
+      // forgot
+      document.getElementById("forgot").addEventListener("click", function(e){
+        e.preventDefault();
+        alert("Contact Admin: adsreaksa@gmail.com");
+      });
+
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(function(){ toast.classList.remove("show"); }, 1400);
+      }
+
+      function showError(){
+        err.style.display = "block";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+      }
+
+      function setLoading(on){
+        if(on){
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner"></span>Logging in...';
+        }else{
+          btn.disabled = false;
+          btn.textContent = "Login";
+        }
+      }
+
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        err.style.display = "none";
+
+        var u = (userEl.value || "").trim();
+        var p = (passEl.value || "").trim();
+
+        setLoading(true);
+
+        setTimeout(function(){
+          if(u === ADMIN_USER && p === ADMIN_PASS){
+            showToast("✅ Login success");
+            try{
+              if(remember.checked){
+                localStorage.setItem("ra_admin_user", u);
+                localStorage.setItem("ra_admin_pass", p);
+                localStorage.setItem("ra_admin_remember", "1");
+              }else{
+                localStorage.removeItem("ra_admin_user");
+                localStorage.removeItem("ra_admin_pass");
+                localStorage.removeItem("ra_admin_remember");
+              }
+              sessionStorage.setItem("ra_logged_in", "1");
+            }catch(e){}
+            window.location.href = "admin_panel.html";
+          }else{
+            showError();
+            setLoading(false);
+          }
+        }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel - Guest Link</title>
+  <style>
+    :root{
+      --fb:#1877F2;
+      --fb2:#166FE5;
+      --bg: radial-gradient(circle at 20% 10%, rgba(24,119,242,.18), transparent 40%),
+            radial-gradient(circle at 80% 0%, rgba(13,91,215,.15), transparent 45%),
+            linear-gradient(180deg,#f4f8ff 0%, #ffffff 60%, #f7fbff 100%);
+      --card:#fff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:rgba(15,23,42,.12);
+      --shadow: 0 18px 60px rgba(15,23,42,.18);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Kantumruy Pro', sans-serif;
+      background:var(--bg);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      color:var(--text);
+    }
+    .card{
+      width:min(560px, 94vw);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:26px 24px 22px;
+    }
+    .title{
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      margin-bottom:8px;
+      font-family:'Noto Serif Khmer', serif;
+}
+    .badge{
+      width:26px;height:26px;border-radius:8px;
+      background:linear-gradient(135deg,var(--fb), #0b5bd7);
+      display:grid;place-items:center;
+      box-shadow:0 10px 25px rgba(24,119,242,.35);
+      color:#fff;
+      font-weight:900;
+      font-size:14px;
+    }
+    h2{margin:0; font-size:22px}
+    .sub{margin:6px 0 14px; text-align:center; color:var(--muted); font-size:13px}
+    .pill{
+      margin:0 auto 14px;
+      padding:10px 12px;
+      border-radius:14px;
+      background:#ffe7ec;
+      border:1px solid #ffb7c6;
+      color:#b40022;
+      font-weight:800;
+      width:100%;
+      text-align:center;
+    }
+    label{display:block; font-weight:800; margin:14px 0 8px}
+    .inp{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:15px;
+      outline:none;
+      transition:.18s;
+    }
+    .inp:focus{
+      border-color:rgba(24,119,242,.55);
+      box-shadow:0 0 0 4px rgba(24,119,242,.12);
+    }
+    .select{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:15px;
+      outline:none;
+      background:#fff;
+    }
+    .preview{
+      margin-top:12px;
+      border:1px solid rgba(24,119,242,.18);
+      background:rgba(24,119,242,.05);
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:700;
+      color:#0f172a;
+    }
+    .btn-row{
+      display:flex; gap:12px; margin-top:14px;
+      flex-wrap:wrap;
+    }
+    button{
+      border:none;
+      border-radius:999px;
+      padding:13px 16px;
+      font-size:15px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.12s;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      flex:1;
+      min-width:150px;
+    }
+    .primary{
+      background:linear-gradient(180deg,var(--fb) 0%, var(--fb2) 100%);
+      color:#fff;
+      box-shadow:0 14px 30px rgba(24,119,242,.28);
+    }
+    .primary:hover{transform:translateY(-1px)}
+    .ghost{
+      background:#fff;
+      border:1px solid rgba(24,119,242,.35);
+      color:var(--fb);
+    }
+    .danger{
+      background:#fff;
+      border:1px solid rgba(244,63,94,.35);
+      color:#e11d48;
+    }
+    .logout{
+      width:100%;
+      margin-top:12px;
+      background:#fff;
+      border:1px solid rgba(15,23,42,.18);
+      color:#0f172a;
+      font-weight:900;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background:rgba(15,23,42,.92);
+      color:#fff;
+      padding:12px 14px;
+      border-radius:14px;
+      min-width:240px;
+      text-align:center;
+      opacity:0;
+      pointer-events:none;
+      transition:.25s;
+      box-shadow:0 10px 25px rgba(0,0,0,.28);
+      font-weight:800;
+      z-index:9999;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-4px)}
+    .small{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="card">
+    <div class="title">
+      <div class="badge">✓</div>
+      <h2>Admin Panel</h2>
+    </div>
+    <div class="sub">បញ្ចូលឈ្មោះភ្ញៀវ → Generate Link → Copy / Open ✅</div>
+
+    <div class="pill" id="loginState">Logged in ✅ (adsreaksa@gmail.com)</div>
+
+    <label>ឈ្មោះភ្ញៀវ</label>
+    <input class="inp" id="guestName" type="text" placeholder="ឧ. បងប្រុស រក្សា" />
+
+    <label>Mode (ជ្រើសរបៀបពេលចុច Copy Link)</label>
+    <select class="select" id="mode">
+      <option value="toast">Toast only (សារ Toast)</option>
+      <option value="open">Auto Open only (បើក Link)</option>
+      <option value="alert">Alert only (Popup)</option>
+      <option value="toast_open">Toast + Auto Open</option>
+      <option value="toast_alert">Toast + Alert</option>
+    </select>
+
+    <div class="preview" id="preview">📌 Preview: សូមគោរពអញ្ជើញ  ...</div>
+
+    <div class="btn-row">
+      <button class="primary" id="copyBtn">🔗 Copy Link</button>
+      <button class="ghost" id="resetBtn">♻ Reset</button>
+    </div>
+
+    <button class="logout" id="logoutBtn">🚪 Logout</button>
+    <div class="small">Admin Version 1.0.0</div>
+  </div>
+
+  <div class="toast" id="toast">✅ Copied!</div>
+
+  <script>
+    (function(){
+      // Require login
+      try{
+        if(sessionStorage.getItem("ra_logged_in") !== "1"){
+          window.location.href = "admin.html";
+          return;
+        }
+      }catch(e){}
+
+      var guestEl = document.getElementById("guestName");
+      var previewEl = document.getElementById("preview");
+      var modeEl = document.getElementById("mode");
+      var toast = document.getElementById("toast");
+
+      // Remember mode
+      try{
+        var m = localStorage.getItem("ra_copy_mode");
+        if(m){ modeEl.value = m; }
+      }catch(e){}
+
+      function baseUrl(){
+        // If hosted: use current origin + path
+        // If opened as file:// : use same folder name - keep relative
+        var p = window.location.pathname;
+        var dir = p.substring(0, p.lastIndexOf("/") + 1);
+        return window.location.origin + dir + "index.html";
+      }
+
+      function makeLink(name){
+        var q = encodeURIComponent(name || "");
+        return baseUrl() + "?guest=" + q;
+      }
+
+      function setPreview(){
+        var name = (guestEl.value || "").trim();
+        if(!name) name = "......";
+        previewEl.textContent = "📌 Preview: សូមគោរពអញ្ជើញ  " + name;
+      }
+      guestEl.addEventListener("input", setPreview);
+      setPreview();
+
+      modeEl.addEventListener("change", function(){
+        try{ localStorage.setItem("ra_copy_mode", modeEl.value); }catch(e){}
+      });
+
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(function(){ toast.classList.remove("show"); }, 1400);
+      }
+
+      async function copyToClipboard(text){
+        try{
+          await navigator.clipboard.writeText(text);
+          return true;
+        }catch(e){
+          // fallback
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try{ document.execCommand("copy"); }catch(err){}
+          document.body.removeChild(ta);
+          return true;
+        }
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", async function(){
+        var name = (guestEl.value || "").trim();
+        if(!name){
+          alert("សូមបញ្ចូលឈ្មោះភ្ញៀវជាមុនសិន ✅");
+          guestEl.focus();
+          return;
+        }
+
+        var link = makeLink(name);
+        await copyToClipboard(link);
+
+        var mode = modeEl.value;
+        if(mode === "toast"){ showToast("✅ Copied!"); }
+        else if(mode === "open"){ window.open(link, "_blank"); }
+        else if(mode === "alert"){ alert("✅ Copied Link:\n\n" + link); }
+        else if(mode === "toast_open"){ showToast("✅ Copied + Opening"); setTimeout(function(){ window.open(link,"_blank"); }, 350); }
+        else if(mode === "toast_alert"){ showToast("✅ Copied"); setTimeout(function(){ alert("✅ Link:\n\n"+link); }, 350); }
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function(){
+        guestEl.value = "";
+        setPreview();
+        showToast("♻ Reset");
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", function(){
+        try{ sessionStorage.removeItem("ra_logged_in"); }catch(e){}
+        window.location.href = "admin.html";
+      });
+    })();
+  </script>
+</body>
+</html>
